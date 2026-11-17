@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música de la boda</title>
+<style>
+  :root{
+    --bg:#0e1311;
+    --panel:rgba(255,255,255,.04);
+    --line:rgba(212,176,106,.22);
+    --line-strong:rgba(212,176,106,.55);
+    --ink:#f6f1e7;
+    --muted:#a9b4ac;
+    --gold:#d4b06a;
+    --gold-soft:#f0d9a4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 12% -12%, rgba(212,176,106,.11), transparent 60%),
+      radial-gradient(900px 520px at 105% 0%, rgba(88,130,108,.14), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(1120px, calc(100% - 40px)); margin:0 auto; padding:34px 0 30px}
+  header{display:flex; justify-content:space-between; align-items:flex-end; gap:26px; flex-wrap:wrap; margin-bottom:26px}
+  .eyebrow{margin:0; color:var(--gold); font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:600}
+  h1{font-family:Georgia, "Times New Roman", serif; font-weight:400; font-size:clamp(30px,4.2vw,46px); line-height:1.05; margin:7px 0 0}
+  .hint{max-width:390px; margin:0; color:var(--muted); font-size:13.5px; line-height:1.55}
+  .hint strong{color:var(--ink); font-weight:600}
+
+  .moments{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:22px}
+  .moment{
+    position:relative; text-align:left; font:inherit; color:var(--ink); cursor:pointer;
+    padding:16px 16px 14px; min-height:116px; border-radius:16px;
+    border:1px solid rgba(255,255,255,.09);
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    display:flex; flex-direction:column; gap:5px;
+    transition:transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .moment:hover{transform:translateY(-2px); border-color:rgba(212,176,106,.45); background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025))}
+  .moment:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .moment.active{
+    border-color:var(--gold);
+    background:linear-gradient(180deg, rgba(212,176,106,.17), rgba(212,176,106,.045));
+    box-shadow:0 0 0 1px rgba(212,176,106,.28), 0 14px 34px rgba(0,0,0,.28);
+  }
+  .moment .num{font-size:10.5px; letter-spacing:.2em; color:var(--gold); font-weight:600}
+  .moment .name{font-family:Georgia, "Times New Roman", serif; font-size:19px; line-height:1.15}
+  .moment .sub{font-size:11.5px; color:var(--muted); line-height:1.35}
+  .moment .meta{margin-top:auto; padding-top:8px; display:flex; align-items:center; gap:7px; font-size:11px; color:var(--muted)}
+  .moment.active .meta::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(212,176,106,.14)}
+
+  .player{
+    border:1px solid var(--line); border-radius:22px; padding:22px 24px 18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.018));
+    box-shadow:0 26px 70px rgba(0,0,0,.28);
+  }
+  .now{display:flex; align-items:center; gap:16px; min-width:0}
+  .badge{
+    width:60px; height:60px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+    background:radial-gradient(circle at 30% 24%, #f4e2b4, #c19a52 72%);
+    color:#1b1710; font-family:Georgia, serif; font-size:21px;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), 0 8px 22px rgba(0,0,0,.22);
+  }
+  .now-meta{min-width:0; flex:1}
+  .now-meta .section{margin:0; color:var(--gold); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:600}
+  .now-meta h2{font-family:Georgia, "Times New Roman", serif; font-weight:400; font-size:clamp(20px,2.7vw,30px); line-height:1.15; margin:3px 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .now-meta .artist{margin:0; color:var(--muted); font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .count{flex:0 0 auto; color:var(--gold-soft); font-size:11.5px; border:1px solid var(--line); border-radius:999px; padding:6px 11px; white-space:nowrap}
+
+  .timeline{margin:22px 0 4px}
+  .times{display:flex; justify-content:space-between; margin-top:7px; color:var(--muted); font-size:11.5px; font-variant-numeric:tabular-nums}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:99px; outline:none; cursor:pointer;
+    background:linear-gradient(90deg, var(--gold) var(--p,0%), rgba(255,255,255,.13) var(--p,0%));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:14px; height:14px; border-radius:50%;
+    background:var(--gold-soft); border:2px solid #2a2418; box-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  input[type=range]::-moz-range-thumb{width:12px; height:12px; border-radius:50%; background:var(--gold-soft); border:2px solid #2a2418}
+  input[type=range]:disabled{opacity:.4; cursor:default}
+
+  .transport{display:flex; align-items:center; gap:13px; margin-top:12px}
+  .icon-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+    background:rgba(255,255,255,.035); color:var(--ink); cursor:pointer;
+    display:grid; place-items:center; transition:background .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.09); border-color:rgba(212,176,106,.45)}
+  .icon-btn:disabled{opacity:.35; cursor:default}
+  .play-btn{
+    width:64px; height:64px; border-radius:50%; border:0; cursor:pointer;
+    background:linear-gradient(180deg, #f3dfae, #c9a45c); color:#19140c;
+    display:grid; place-items:center; box-shadow:0 10px 26px rgba(212,176,106,.22);
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .play-btn:hover{transform:scale(1.045); filter:brightness(1.04)}
+  .play-btn:disabled{opacity:.45; cursor:default; transform:none}
+  .volume{margin-left:auto; display:flex; align-items:center; gap:9px; min-width:158px; color:var(--muted); font-size:13px}
+  .volume input{width:92px}
+  .next{margin:14px 0 0; min-height:18px; color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .next strong{color:var(--ink); font-weight:600}
+
+  footer{margin-top:18px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:11.5px; line-height:1.7}
+  kbd{display:inline-block; min-width:20px; padding:1px 5px; border-radius:5px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:var(--ink); font-family:inherit; font-size:10.5px; text-align:center}
+  .foot-note{max-width:580px}
+  .status-err{color:#f2b8a2}
+
+  @media (max-width:960px){
+    .moments{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:660px){
+    .wrap{width:calc(100% - 28px); padding-top:24px}
+    header{align-items:flex-start; margin-bottom:20px}
+    .hint{max-width:none}
+    .moments{grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
+    .moment{min-height:106px; padding:13px 12px 12px; gap:4px}
+    .moment .name{font-size:17px}
+    .moment .sub{font-size:10.5px}
+    .moment .meta{font-size:10px; gap:5px}
+    .player{padding:18px 16px 15px; border-radius:18px}
+    .badge{width:48px; height:48px; font-size:17px}
+    .count{display:none}
+    .now-meta h2{white-space:normal; font-size:21px}
+    .now-meta .artist{white-space:normal}
+    .play-btn{width:58px; height:58px}
+    .icon-btn{width:41px; height:41px}
+    .volume{min-width:0; gap:7px}
+    .volume input{width:64px}
+    .next{white-space:normal; min-height:34px}
+    footer{display:block}
+    .foot-note{margin-top:6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Boda · 62 canciones · 3 h 43 min</p>
+      <h1>Música de la boda</h1>
+    </div>
+    <p class="hint">Elige un momento y suena la sección completa, <strong>sin tocar canción por canción</strong>. Al terminar, elige el siguiente momento.</p>
+  </header>
+
+  <nav class="moments" id="moments" aria-label="Momentos de la boda"></nav>
+
+  <section class="player" aria-label="Reproductor">
+    <div class="now">
+      <div class="badge" id="badge">♪</div>
+      <div class="now-meta">
+        <p class="section" id="sectionLabel">Reproductor</p>
+        <h2 id="title">Elige un momento</h2>
+        <p class="artist" id="artist">Las canciones ya tienen entrada y salida suave.</p>
+      </div>
+      <div class="count" id="count">—</div>
+    </div>
+
+    <div class="timeline">
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="Avanzar o retroceder">
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    </div>
+
+    <div class="transport">
+      <button class="icon-btn" id="prev" aria-label="Canción anterior" disabled>
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M6 6h2.2v12H6zM18 6v12l-8.6-6z"/></svg>
+      </button>
+      <button class="play-btn" id="play" aria-label="Reproducir" disabled>
+        <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="icon-btn" id="next" aria-label="Canción siguiente" disabled>
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M15.8 6H18v12h-2.2zM6 18V6l8.6 6z"/></svg>
+      </button>
+      <div class="volume">
+        <span aria-hidden="true">🔊</span>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volumen">
+      </div>
+    </div>
+
+    <p class="next" id="upNext" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <div class="foot-note">Los MP3 ya traen fade de entrada y salida, y volumen parejo. No actives crossfade en el software: aquí se encadenan solos.</div>
+    <div><kbd>Espacio</kbd> play/pausa &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> canción &nbsp;·&nbsp; <kbd>↑</kbd><kbd>↓</kbd> volumen</div>
+  </footer>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const SECTIONS = [
+  {
+    "id": "llegada",
+    "num": "01",
+    "name": "Llegada",
+    "sub": "Mientras llegan los invitados",
+    "tracks": [
+      {
+        "file": "01-Llegada/01 - Hasta mi final - Il Divo.mp3",
+        "title": "Hasta mi final",
+        "artist": "Il Divo",
+        "duration": 218
+      },
+      {
+        "file": "01-Llegada/02 - Te amaré por mil años - Mario Moya (versión).mp3",
+        "title": "Te amaré por mil años",
+        "artist": "Mario Moya (versión)",
+        "duration": 261
+      },
+      {
+        "file": "01-Llegada/03 - Vine a buscarte - Fonseca.mp3",
+        "title": "Vine a buscarte",
+        "artist": "Fonseca",
+        "duration": 249
+      },
+      {
+        "file": "01-Llegada/04 - La medalla - Camilo & Evaluna Montaner.mp3",
+        "title": "La medalla",
+        "artist": "Camilo & Evaluna Montaner",
+        "duration": 222
+      },
+      {
+        "file": "01-Llegada/05 - Desde que te tengo - Carin León.mp3",
+        "title": "Desde que te tengo",
+        "artist": "Carin León",
+        "duration": 227
+      },
+      {
+        "file": "01-Llegada/06 - Llegaste tú - Luis Fonsi.mp3",
+        "title": "Llegaste tú",
+        "artist": "Luis Fonsi",
+        "duration": 233
+      },
+      {
+        "file": "01-Llegada/07 - Caminar de tu mano - Río Roma & Fonseca.mp3",
+        "title": "Caminar de tu mano",
+        "artist": "Río Roma & Fonseca",
+        "duration": 223
+      },
+      {
+        "file": "01-Llegada/08 - Mi vida sin ti - Jesús Adrián Romero.mp3",
+        "title": "Mi vida sin ti",
+        "artist": "Jesús Adrián Romero",
+        "duration": 306
+      },
+      {
+        "file": "01-Llegada/09 - Enamorados - Tercer Cielo.mp3",
+        "title": "Enamorados",
+        "artist": "Tercer Cielo",
+        "duration": 263
+      },
+      {
+        "file": "01-Llegada/10 - Entre tú y yo - Tercer Cielo.mp3",
+        "title": "Entre tú y yo",
+        "artist": "Tercer Cielo",
+        "duration": 249
+      }
+    ]
+  },
+  {
+    "id": "entrada-a",
+    "num": "02A",
+    "name": "Entrada · A",
+    "sub": "Marcha nupcial + Hallelujah",
+    "tracks": [
+      {
+        "file": "02-Entrada-novia/A - Marcha nupcial + Hallelujah - Grupo Trítono Bonacelli.mp3",
+        "title": "Marcha nupcial + Hallelujah",
+        "artist": "Grupo Trítono Bonacelli",
+        "duration": 180
+      }
+    ]
+  },
+  {
+    "id": "entrada-b",
+    "num": "02B",
+    "name": "Entrada · B",
+    "sub": "Oceans (violín)",
+    "tracks": [
+      {
+        "file": "02-Entrada-novia/B - Oceans (violin cover) - Ronny Moreno.mp3",
+        "title": "Oceans (violin cover)",
+        "artist": "Ronny Moreno",
+        "duration": 185
+      }
+    ]
+  },
+  {
+    "id": "ceremonia",
+    "num": "03",
+    "name": "Ceremonia",
+    "sub": "Votos, anillos y brindis",
+    "tracks": [
+      {
+        "file": "03-Ceremonia/01 - Can't Help Falling in Love - David Bay Music (violín).mp3",
+        "title": "Can't Help Falling in Love",
+        "artist": "David Bay Music (violín)",
+        "duration": 139
+      },
+      {
+        "file": "03-Ceremonia/02 - Perfect - Ronny Moreno (violín, Ed Sheeran).mp3",
+        "title": "Perfect",
+        "artist": "Ronny Moreno (violín, Ed Sheeran)",
+        "duration": 262
+      },
+      {
+        "file": "03-Ceremonia/03 - Ordinary - The Piano Guys (piano & cello, Alex Warren).mp3",
+        "title": "Ordinary",
+        "artist": "The Piano Guys (piano & cello, Alex Warren)",
+        "duration": 205
+      },
+      {
+        "file": "03-Ceremonia/04 - Un pacto con Dios - Dhael Sax (sax cover).mp3",
+        "title": "Un pacto con Dios",
+        "artist": "Dhael Sax (sax cover)",
+        "duration": 233
+      },
+      {
+        "file": "03-Ceremonia/05 - All of Me - Zhanna Stelmakh (violín, John Legend).mp3",
+        "title": "All of Me",
+        "artist": "Zhanna Stelmakh (violín, John Legend)",
+        "duration": 190
+      },
+      {
+        "file": "03-Ceremonia/06 - Beautiful in White - Dori Wirawan (sax).mp3",
+        "title": "Beautiful in White",
+        "artist": "Dori Wirawan (sax)",
+        "duration": 254
+      },
+      {
+        "file": "03-Ceremonia/07 - Dandelions - Zhanna Stelmakh (violín, Ruth B.).mp3",
+        "title": "Dandelions",
+        "artist": "Zhanna Stelmakh (violín, Ruth B.)",
+        "duration": 182
+      },
+      {
+        "file": "03-Ceremonia/08 - Until I Found You - ItsAMoney (violín, Stephen Sanchez).mp3",
+        "title": "Until I Found You",
+        "artist": "ItsAMoney (violín, Stephen Sanchez)",
+        "duration": 188
+      },
+      {
+        "file": "03-Ceremonia/09 - You Are the Reason - Daniel Jang (violín, Calum Scott).mp3",
+        "title": "You Are the Reason",
+        "artist": "Daniel Jang (violín, Calum Scott)",
+        "duration": 209
+      },
+      {
+        "file": "03-Ceremonia/10 - Love Me Like You Do - Alan Milan (violín, Ellie Goulding).mp3",
+        "title": "Love Me Like You Do",
+        "artist": "Alan Milan (violín, Ellie Goulding)",
+        "duration": 188
+      },
+      {
+        "file": "03-Ceremonia/11 - It's You - HENRY (violín).mp3",
+        "title": "It's You",
+        "artist": "HENRY (violín)",
+        "duration": 161
+      },
+      {
+        "file": "03-Ceremonia/12 - Young and Beautiful - Ashot Dumanyan (violín, Lana Del Rey).mp3",
+        "title": "Young and Beautiful",
+        "artist": "Ashot Dumanyan (violín, Lana Del Rey)",
+        "duration": 279
+      },
+      {
+        "file": "03-Ceremonia/13 - How Long Will I Love You - Wiebke Pahrmann (violín & guitarra).mp3",
+        "title": "How Long Will I Love You",
+        "artist": "Wiebke Pahrmann (violín & guitarra)",
+        "duration": 75
+      },
+      {
+        "file": "03-Ceremonia/14 - Wildest Dreams - Wiebke Pahrmann (violín, Taylor Swift).mp3",
+        "title": "Wildest Dreams",
+        "artist": "Wiebke Pahrmann (violín, Taylor Swift)",
+        "duration": 75
+      },
+      {
+        "file": "03-Ceremonia/15 - You Are the Reason - Diego Guerino (violín).mp3",
+        "title": "You Are the Reason",
+        "artist": "Diego Guerino (violín)",
+        "duration": 90
+      }
+    ]
+  },
+  {
+    "id": "baile",
+    "num": "04",
+    "name": "Primer baile",
+    "sub": "Mi bendición",
+    "tracks": [
+      {
+        "file": "04-Primer-baile/01 - Mi bendición - Juan Luis Guerra.mp3",
+        "title": "Mi bendición",
+        "artist": "Juan Luis Guerra",
+        "duration": 185
+      }
+    ]
+  },
+  {
+    "id": "fiesta",
+    "num": "05",
+    "name": "Fiesta",
+    "sub": "Fotos, cena y fiesta",
+    "tracks": [
+      {
+        "file": "05-Fotos-cena-fiesta/01 - Como yo - Juan Luis Guerra.mp3",
+        "title": "Como yo",
+        "artist": "Juan Luis Guerra",
+        "duration": 206
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/02 - Si tú no bailas conmigo - Juan Luis Guerra.mp3",
+        "title": "Si tú no bailas conmigo",
+        "artist": "Juan Luis Guerra",
+        "duration": 162
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/03 - Amores - Juan Luis Guerra.mp3",
+        "title": "Amores",
+        "artist": "Juan Luis Guerra",
+        "duration": 206
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/04 - Ordinary (violín) - Ronny Moreno.mp3",
+        "title": "Ordinary (violín)",
+        "artist": "Ronny Moreno",
+        "duration": 186
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/05 - Un mundo diferente - Rabito.mp3",
+        "title": "Un mundo diferente",
+        "artist": "Rabito",
+        "duration": 214
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/06 - Amor bonito - Kany García & Juan Luis Guerra.mp3",
+        "title": "Amor bonito",
+        "artist": "Kany García & Juan Luis Guerra",
+        "duration": 174
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/07 - Bendita tu luz - Maná & Juan Luis Guerra.mp3",
+        "title": "Bendita tu luz",
+        "artist": "Maná & Juan Luis Guerra",
+        "duration": 264
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/08 - Por el resto de mi vida - Andrés Cepeda.mp3",
+        "title": "Por el resto de mi vida",
+        "artist": "Andrés Cepeda",
+        "duration": 233
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/09 - Burbujas de amor - Juan Luis Guerra.mp3",
+        "title": "Burbujas de amor",
+        "artist": "Juan Luis Guerra",
+        "duration": 248
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/10 - Dueño de tu amor - Rabito.mp3",
+        "title": "Dueño de tu amor",
+        "artist": "Rabito",
+        "duration": 241
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/11 - El uno para el otro - Tercer Cielo.mp3",
+        "title": "El uno para el otro",
+        "artist": "Tercer Cielo",
+        "duration": 184
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/12 - Tú - Juan Luis Guerra.mp3",
+        "title": "Tú",
+        "artist": "Juan Luis Guerra",
+        "duration": 250
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/13 - Ella dice - Juan Luis Guerra.mp3",
+        "title": "Ella dice",
+        "artist": "Juan Luis Guerra",
+        "duration": 227
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/14 - Me enamoro de ella - Juan Luis Guerra.mp3",
+        "title": "Me enamoro de ella",
+        "artist": "Juan Luis Guerra",
+        "duration": 272
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/15 - Un pacto con Dios - Rabito.mp3",
+        "title": "Un pacto con Dios",
+        "artist": "Rabito",
+        "duration": 245
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/16 - Por siempre - Harold y Elena.mp3",
+        "title": "Por siempre",
+        "artist": "Harold y Elena",
+        "duration": 235
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/17 - Por toda la vida - Fonseca.mp3",
+        "title": "Por toda la vida",
+        "artist": "Fonseca",
+        "duration": 224
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/18 - Como abeja al panal - Juan Luis Guerra.mp3",
+        "title": "Como abeja al panal",
+        "artist": "Juan Luis Guerra",
+        "duration": 246
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/19 - Te regalo una rosa - Juan Luis Guerra.mp3",
+        "title": "Te regalo una rosa",
+        "artist": "Juan Luis Guerra",
+        "duration": 256
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/20 - El cisne - Camilo.mp3",
+        "title": "El cisne",
+        "artist": "Camilo",
+        "duration": 226
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/21 - Estrellitas y duendes - Juan Luis Guerra.mp3",
+        "title": "Estrellitas y duendes",
+        "artist": "Juan Luis Guerra",
+        "duration": 268
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/22 - A pedir su mano - Juan Luis Guerra.mp3",
+        "title": "A pedir su mano",
+        "artist": "Juan Luis Guerra",
+        "duration": 293
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/23 - La hormiguita - Juan Luis Guerra.mp3",
+        "title": "La hormiguita",
+        "artist": "Juan Luis Guerra",
+        "duration": 205
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/24 - Qué suerte tenerte - Fonseca.mp3",
+        "title": "Qué suerte tenerte",
+        "artist": "Fonseca",
+        "duration": 202
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/25 - Volví a nacer - Carlos Vives.mp3",
+        "title": "Volví a nacer",
+        "artist": "Carlos Vives",
+        "duration": 222
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/26 - Hasta el fin - Majo Solís.mp3",
+        "title": "Hasta el fin",
+        "artist": "Majo Solís",
+        "duration": 225
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/27 - Muchachita linda - Juan Luis Guerra.mp3",
+        "title": "Muchachita linda",
+        "artist": "Juan Luis Guerra",
+        "duration": 214
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/28 - Bachata en Fukuoka - Juan Luis Guerra.mp3",
+        "title": "Bachata en Fukuoka",
+        "artist": "Juan Luis Guerra",
+        "duration": 189
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/29 - Ojalá que llueva café - Juan Luis Guerra.mp3",
+        "title": "Ojalá que llueva café",
+        "artist": "Juan Luis Guerra",
+        "duration": 248
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/30 - En el cielo no hay hospital - Juan Luis Guerra.mp3",
+        "title": "En el cielo no hay hospital",
+        "artist": "Juan Luis Guerra",
+        "duration": 250
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/31 - Si tú me quieres - Fonseca & Juan Luis Guerra.mp3",
+        "title": "Si tú me quieres",
+        "artist": "Fonseca & Juan Luis Guerra",
+        "duration": 227
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/32 - Que me des tu cariño - Juan Luis Guerra.mp3",
+        "title": "Que me des tu cariño",
+        "artist": "Juan Luis Guerra",
+        "duration": 217
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/33 - Así bonito - Frank Ceara & Juan Luis Guerra.mp3",
+        "title": "Así bonito",
+        "artist": "Frank Ceara & Juan Luis Guerra",
+        "duration": 203
+      },
+      {
+        "file": "05-Fotos-cena-fiesta/34 - Todo tiene su hora - Juan Luis Guerra.mp3",
+        "title": "Todo tiene su hora",
+        "artist": "Juan Luis Guerra",
+        "duration": 197
+      }
+    ]
+  }
+];
+
+const audio = document.getElementById("audio");
+const momentsEl = document.getElementById("moments");
+const titleEl = document.getElementById("title");
+const artistEl = document.getElementById("artist");
+const sectionEl = document.getElementById("sectionLabel");
+const badgeEl = document.getElementById("badge");
+const countEl = document.getElementById("count");
+const seekEl = document.getElementById("seek");
+const curEl = document.getElementById("cur");
+const durEl = document.getElementById("dur");
+const playEl = document.getElementById("play");
+const prevEl = document.getElementById("prev");
+const nextEl = document.getElementById("next");
+const volEl = document.getElementById("vol");
+const nextInfoEl = document.getElementById("upNext");
+
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+const ICON_REPLAY = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M12 5a7 7 0 1 1-6.7 9h2.1A5 5 0 1 0 12 7v3L7 6l5-4z"/></svg>';
+
+let queue = [];
+let index = -1;
+let activeId = null;
+let ended = false;
+let dragging = false;
+let lastVolume = 0.9;
+
+function clock(value){
+  if (!isFinite(value) || value < 0) value = 0;
+  const total = Math.floor(value + 0.001);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return h ? h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") : m + ":" + String(s).padStart(2, "0");
+}
+
+function totalLabel(seconds){
+  const h = Math.floor(seconds / 3600);
+  if (h) {
+    const m = Math.round((seconds % 3600) / 60);
+    return h + " h " + String(m).padStart(2, "0") + " min";
+  }
+  return clock(seconds);
+}
+
+function sectionSeconds(section){
+  return section.tracks.reduce((n, t) => n + (t.duration || 0), 0);
+}
+
+function renderMoments(){
+  momentsEl.innerHTML = "";
+  for (const section of SECTIONS){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "moment" + (section.id === activeId ? " active" : "");
+    btn.setAttribute("aria-pressed", section.id === activeId ? "true" : "false");
+    btn.innerHTML =
+      '<span class="num">' + section.num + "</span>" +
+      '<span class="name">' + section.name + "</span>" +
+      '<span class="sub">' + section.sub + "</span>" +
+      '<span class="meta">' + section.tracks.length + (section.tracks.length === 1 ? " canción" : " canciones") + " · " + totalLabel(sectionSeconds(section)) + "</span>";
+    btn.addEventListener("click", () => chooseSection(section));
+    momentsEl.appendChild(btn);
+  }
+}
+
+function paintProgress(value){
+  const pct = Math.max(0, Math.min(100, value));
+  seekEl.style.setProperty("--p", pct + "%");
+}
+
+function updateVolumePaint(){
+  volEl.style.setProperty("--p", (Number(volEl.value) * 100) + "%");
+}
+
+function updateNow(){
+  if (index < 0 || !queue.length){
+    titleEl.textContent = "Elige un momento";
+    artistEl.textContent = "Las canciones ya tienen entrada y salida suave.";
+    sectionEl.textContent = "Reproductor";
+    badgeEl.textContent = "♪";
+    countEl.textContent = "—";
+    nextInfoEl.textContent = "";
+    return;
+  }
+  const track = queue[index];
+  titleEl.textContent = track.title;
+  artistEl.textContent = track.artist;
+  const section = SECTIONS.find(s => s.id === activeId);
+  if (section) sectionEl.textContent = section.num + " · " + section.name;
+  badgeEl.textContent = (section ? section.num.replace(/[A-Z]/g, "") : "♪");
+  countEl.textContent = (index + 1) + " / " + queue.length;
+  if (ended){
+    nextInfoEl.innerHTML = "<strong>Fin de la sección.</strong> Elige el siguiente momento.";
+  } else if (index < queue.length - 1){
+    nextInfoEl.innerHTML = "Siguiente: <strong>" + queue[index + 1].title + "</strong> · " + queue[index + 1].artist;
+  } else {
+    nextInfoEl.textContent = "Última canción de la sección.";
+  }
+}
+
+function updatePlayIcon(){
+  playEl.innerHTML = ended ? ICON_REPLAY : (audio.paused ? ICON_PLAY : ICON_PAUSE);
+  playEl.setAttribute("aria-label", ended ? "Repetir sección" : (audio.paused ? "Reproducir" : "Pausar"));
+}
+
+function setEnabled(on){
+  prevEl.disabled = !on;
+  nextEl.disabled = !on;
+  playEl.disabled = !on;
+  seekEl.disabled = !on;
+}
+
+function playCurrent(){
+  if (!queue.length) return;
+  const track = queue[index];
+  ended = false;
+  audio.src = encodeURI(track.file);
+  setEnabled(true);
+  updateNow();
+  updatePlayIcon();
+  audio.play().catch(() => {
+    nextInfoEl.innerHTML = '<span class="status-err">El navegador no pudo reproducir el archivo. Revisa que la carpeta MP3 esté completa.</span>';
+    updatePlayIcon();
+  });
+}
+
+function chooseSection(section){
+  if (!section.tracks.length) return;
+  if (activeId === section.id && queue.length){
+    if (ended){
+      index = 0;
+      playCurrent();
+      return;
+    }
+    if (audio.paused) audio.play().catch(() => {});
+    return;
+  }
+  activeId = section.id;
+  queue = section.tracks.slice();
+  index = 0;
+  ended = false;
+  renderMoments();
+  playCurrent();
+}
+
+function nextTrack(){
+  if (!queue.length) return;
+  if (index < queue.length - 1){
+    index++;
+    playCurrent();
+  } else {
+    audio.pause();
+    ended = true;
+    audio.currentTime = 0;
+    updateNow();
+    updatePlayIcon();
+  }
+}
+
+function prevTrack(){
+  if (!queue.length) return;
+  if (audio.currentTime > 3){
+    audio.currentTime = 0;
+    return;
+  }
+  if (index > 0){
+    index--;
+    playCurrent();
+  } else {
+    audio.currentTime = 0;
+  }
+}
+
+playEl.addEventListener("click", () => {
+  if (!queue.length) return;
+  if (ended){
+    index = 0;
+    playCurrent();
+    return;
+  }
+  if (audio.paused) audio.play().catch(() => {});
+  else audio.pause();
+});
+
+prevEl.addEventListener("click", prevTrack);
+nextEl.addEventListener("click", nextTrack);
+
+audio.addEventListener("play", updatePlayIcon);
+audio.addEventListener("pause", updatePlayIcon);
+
+audio.addEventListener("loadedmetadata", () => {
+  durEl.textContent = clock(audio.duration);
+  seekEl.value = 0;
+  paintProgress(0);
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (!dragging && isFinite(audio.duration) && audio.duration > 0){
+    const pct = (audio.currentTime / audio.duration) * 100;
+    seekEl.value = Math.round(pct * 10);
+    paintProgress(pct);
+    curEl.textContent = clock(audio.currentTime);
+  }
+});
+
+audio.addEventListener("ended", () => {
+  if (index < queue.length - 1){
+    index++;
+    playCurrent();
+  } else {
+    ended = true;
+    audio.currentTime = 0;
+    seekEl.value = 0;
+    paintProgress(0);
+    curEl.textContent = "0:00";
+    updateNow();
+    updatePlayIcon();
+  }
+});
+
+audio.addEventListener("error", () => {
+  if (!queue.length) return;
+  nextInfoEl.innerHTML = '<span class="status-err">No se pudo abrir “' + queue[index].title + '”. Revisa que el MP3 esté en la carpeta.</span>';
+  updatePlayIcon();
+});
+
+seekEl.addEventListener("pointerdown", () => { dragging = true; });
+seekEl.addEventListener("pointerup", () => { dragging = false; });
+seekEl.addEventListener("input", () => {
+  paintProgress(Number(seekEl.value) / 10);
+  if (isFinite(audio.duration) && audio.duration > 0){
+    audio.currentTime = (Number(seekEl.value) / 1000) * audio.duration;
+  }
+});
+seekEl.addEventListener("change", () => {
+  dragging = false;
+  if (isFinite(audio.duration) && audio.duration > 0){
+    audio.currentTime = (Number(seekEl.value) / 1000) * audio.duration;
+  }
+});
+
+volEl.addEventListener("input", () => {
+  audio.volume = Number(volEl.value);
+  lastVolume = audio.volume;
+  updateVolumePaint();
+  try { localStorage.setItem("boda-volumen", String(audio.volume)); } catch (e) {}
+});
+
+try {
+  const saved = localStorage.getItem("boda-volumen");
+  if (saved !== null && isFinite(Number(saved))){
+    lastVolume = Number(saved);
+    volEl.value = String(lastVolume);
+  }
+} catch (e) {}
+audio.volume = lastVolume;
+updateVolumePaint();
+
+document.addEventListener("keydown", (event) => {
+  if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+  if (event.code === "Space"){
+    event.preventDefault();
+    playEl.click();
+  } else if (event.code === "ArrowRight"){
+    event.preventDefault();
+    nextTrack();
+  } else if (event.code === "ArrowLeft"){
+    event.preventDefault();
+    prevTrack();
+  } else if (event.code === "ArrowUp"){
+    event.preventDefault();
+    volEl.value = String(Math.min(1, Number(volEl.value) + 0.05));
+    volEl.dispatchEvent(new Event("input"));
+  } else if (event.code === "ArrowDown"){
+    event.preventDefault();
+    volEl.value = String(Math.max(0, Number(volEl.value) - 0.05));
+    volEl.dispatchEvent(new Event("input"));
+  }
+});
+
+renderMoments();
+setEnabled(false);
+updateNow();
+updatePlayIcon();
+</script>
+</body>
+</html>

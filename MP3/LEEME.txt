@@ -1,0 +1,53 @@
+﻿MÚSICA DE LA BODA — MP3 LISTOS PARA SONAR
+62 canciones · 3 h 43 min · 320 kbps
+Total aproximado: 514 MB
+
+QUÉ HAY EN ESTA CARPETA
+00-REPRODUCTOR.html ......... ábrelo y pulsa un momento (lo más fácil)
+00-Documentos ............ PDF para imprimir, CSV y guion del DJ
+01-Llegada ............... 10 canciones · ambiente mientras llegan los invitados
+02-Entrada-novia ......... 2 opciones (A y B) · elige UNA
+03-Ceremonia ............. 15 instrumentales · votos, anillos, brindis
+04-Primer-baile .......... Mi bendición
+05-Fotos-cena-fiesta ..... 34 canciones · comida y fiesta
+
+CÓMO ESTÁN EDITADOS
+- Cada MP3 entra desde silencio (fade in) y termina bajando a silencio (fade out).
+- Fades por momento:
+    01 Llegada ......... 3 s de entrada / 6 s de salida
+    02 Entrada ......... 2 s / 4 s
+    03 Ceremonia ....... 2.5 s / 5 s
+    04 Primer baile .... 1 s / 4 s
+    05 Fotos y fiesta .. 1 s / 4 s
+- Volumen parejo: normalizado a -16 LUFS, pico máximo -1.5 dB.
+- Formato: MP3 320 kbps, 44.1 kHz, estéreo, con título, artista, álbum,
+  número de pista y portada del video.
+
+CÓMO USARLO (LO MÁS FÁCIL)
+1. Haz doble clic en 00-REPRODUCTOR.html (se abre en el navegador, sin instalar nada).
+2. Pulsa el botón del momento: Llegada, Entrada A/B, Ceremonia, Primer baile o Fiesta.
+   Suena toda la sección seguida y se detiene al final para que elijas la siguiente.
+3. Espacio = play/pausa. Flechas ← → = canción anterior/siguiente. ↑ ↓ = volumen.
+4. No actives crossfade: los MP3 ya traen su fade.
+
+CÓMO USARLO CON EL DJ O EN VLC
+5. Copia la carpeta MP3 completa a la laptop del DJ y al USB de respaldo.
+6. Importa cada carpeta, o su archivo _LISTA.m3u8, en el software del DJ.
+   También puedes abrir 00-TODAS.m3u8 para la lista completa.
+7. En 02-Entrada-novia usa la opción A o la B, no las dos (salvo que hayan
+   planeado la versión combinada: si reproduces la carpeta completa suenan
+   A + B, 6:05).
+8. No renombres los archivos si vas a usar las listas .m3u8.
+9. Haz una prueba de sonido en el equipo real, con los cables reales.
+10. En 00-Documentos están el PDF para imprimir, el CSV y el guion del DJ.
+
+NOTAS
+- La calidad final depende del audio original de cada video. Si tienes una
+  copia propia en mejor calidad de alguna canción, reemplázala conservando
+  el nombre del archivo.
+- Usa estos MP3 para el evento, no YouTube en vivo: el internet del salón
+  puede fallar y YouTube puede meter anuncios.
+- Son archivos para uso personal del evento. Si el salón o el DJ piden
+  licencia, lleva también tu cuenta de música legal.
+
+_REPORTE.csv tiene la ficha técnica de cada archivo.
