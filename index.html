@@ -201,6 +201,51 @@
     background:var(--sage);
     border-color:var(--sage);
   }
+  .btn-player{
+    background:var(--sage);
+    border-color:var(--sage);
+    color:#fff;
+    font-weight:600;
+  }
+  .btn-player:hover{
+    background:#495642;
+    border-color:#495642;
+    color:#fff;
+  }
+  .btn-player svg{
+    width:15px;
+    height:15px;
+    fill:currentColor;
+  }
+  .floating-player{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:90;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 18px;
+    border-radius:999px;
+    background:var(--sage);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow:0 10px 25px rgba(92,107,84,.35);
+    transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .floating-player:hover{
+    background:#495642;
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(92,107,84,.45);
+    color:#fff;
+  }
+  .floating-player svg{
+    width:16px;
+    height:16px;
+    fill:currentColor;
+  }
   .hero-foot{
     max-width:620px;
     margin:18px 0 0;
@@ -727,7 +772,7 @@
     }
     body{background:#fff;font-size:9.5pt}
     body::before{display:none}
-    .topline,.toolbar,.hero-actions,.hero-foot,.howto,.notes,.footer,.toast{display:none !important}
+    .topline,.toolbar,.hero-actions,.hero-foot,.howto,.notes,.footer,.toast,.floating-player{display:none !important}
     .page{width:100%;max-width:none;margin:0}
     .hero{padding:0 0 12px;border-bottom:2px solid #111;overflow:visible}
     .hero-mark{display:none}
@@ -821,6 +866,10 @@
       </div>
 
       <div class="hero-actions">
+        <a class="btn btn-player" href="MP3/00-REPRODUCTOR.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Reproductor MP3
+        </a>
         <button class="btn btn-primary" id="btnPrint" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg>
           Imprimir / PDF
@@ -889,7 +938,7 @@
       <article class="note-card">
         <span class="num">03</span>
         <h3>El primer baile</h3>
-        <p><em>Mi bendición</em> dura 3:05. Si quieren una entrada más larga, empiecen desde el coro o añadan una segunda canción.</p>
+        <p><em>Que te quiero</em> de Rabito dura 4:03. Perfecta para el primer baile de los esposos.</p>
       </article>
       <article class="note-card">
         <span class="num">04</span>
@@ -916,6 +965,11 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<a class="floating-player" href="MP3/00-REPRODUCTOR.html" target="_blank" rel="noopener" aria-label="Abrir reproductor MP3">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  <span>Reproductor MP3</span>
+</a>
 
 <script>
 const DATA = [
@@ -1258,15 +1312,15 @@ const DATA = [
     "note": "El primer baile. Si quieren una entrada más larga, marquen el segundo desde el coro o añadan una segunda canción.",
     "songs": [
       {
-        "id": "ADzzsO8oRSw",
-        "title": "Mi bendición",
-        "artist": "Juan Luis Guerra",
-        "duration": 185,
+        "id": "1u4bX3iE8oQ",
+        "title": "Que te quiero",
+        "artist": "Rabito",
+        "duration": 243,
         "tags": [
           "primer baile",
-          "bachata"
+          "balada"
         ],
-        "note": "Perfecta para el primer baile. Si quieren más, marquen el segundo de entrada."
+        "note": "Perfecta para el primer baile."
       }
     ]
   },

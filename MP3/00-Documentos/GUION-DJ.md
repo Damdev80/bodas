@@ -11,7 +11,7 @@
 | 01 | Llegada de invitados | 40:51 | Ambiente, volumen bajo |
 | 02 | Entrada de la novia | 3:00–6:05 | Momento clave |
 | 03 | Ceremonia, votos y brindis | 45:30 | Instrumental de fondo |
-| 04 | Primer baile | 3:05 | Momento clave |
+| 04 | Primer baile | 4:03 | Momento clave |
 | 05 | Fotos, comida y fiesta | 2:07:39 | Baja a fiesta |
 
 ## 01 · Llegada de invitados — 40:51
@@ -52,11 +52,10 @@ Notas:
 - No pongas canciones con letra durante los votos.
 - `You Are the Reason` está dos veces (3:29 y 1:30); elige una.
 
-## 04 · Primer baile — 3:05
+## 04 · Primer baile — 4:03
 
-- **Mi bendición** — Juan Luis Guerra.
+- **Que te quiero** — Rabito.
 - Play cuando los esposos estén en la pista; fade out al final.
-- Si quieren una entrada más larga, marquen el segundo desde el coro.
 
 ## 05 · Fotos, comida y fiesta — 2:07:39
 

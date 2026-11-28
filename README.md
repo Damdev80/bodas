@@ -130,7 +130,7 @@ Para el DJ:
 | Llegada de invitados | 10 canciones | 40:51 |
 | Entrada de la novia | 1–2 canciones | 3:00–6:05 |
 | Ceremonia, votos y brindis | 10–15 instrumentales | 30–45 min |
-| Primer baile | `Mi bendición` | 3:05 |
+| Primer baile | `Que te quiero` | 4:03 |
 | Fotos y comida | primeras 12 de la sección 05 | ~43 min |
 | Fiesta | resto de la sección 05 | ~1 h 25 min |
 

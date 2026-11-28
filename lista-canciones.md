@@ -71,12 +71,12 @@
 
 ## 04 · Baile de los esposos
 
-*El momento · 1 canción · 3 min 05 s*
+*El momento · 1 canción · 4 min 03 s*
 
-> El primer baile. Si quieren una entrada más larga, marquen el segundo desde el coro o añadan una segunda canción.
+> El primer baile.
 
-1. **Mi bendición** — Juan Luis Guerra · `3:05` · [YouTube](https://www.youtube.com/watch?v=ADzzsO8oRSw)
-   _Perfecta para el primer baile. Si quieren más, marquen el segundo de entrada._
+1. **Que te quiero** — Rabito · `4:03` · [YouTube](https://www.youtube.com/watch?v=1u4bX3iE8oQ)
+   _Perfecta para el primer baile._
 
 ## 05 · El resto de la noche
 
