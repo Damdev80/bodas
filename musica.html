@@ -1,0 +1,2065 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ec">
+<title>Música · Boda | Lista por momentos</title>
+<meta name="description" content="Lista de canciones para boda organizada por momentos: llegada, entrada de la novia, ceremonia, primer baile y fiesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ec;
+    --paper:#fffdf9;
+    --ink:#26251f;
+    --muted:#77736a;
+    --line:#e6ded1;
+    --sage:#5c6b54;
+    --sage-soft:#eef1e9;
+    --gold:#a9854f;
+    --gold-soft:#f3ead9;
+    --shadow:0 18px 50px rgba(38,37,31,.055);
+    --radius:20px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background:
+      radial-gradient(ellipse at 88% -5%, rgba(185,152,98,.13), transparent 42%),
+      radial-gradient(ellipse at -8% 42%, rgba(92,107,84,.07), transparent 38%);
+  }
+  [hidden]{display:none !important}
+  a{color:inherit}
+  button{font-family:inherit}
+  ::selection{background:var(--gold-soft);color:var(--ink)}
+
+  .page{
+    width:min(1080px,calc(100% - 40px));
+    margin:0 auto;
+  }
+
+  /* ---------- top progress ---------- */
+  .topline{
+    position:fixed;
+    top:0;left:0;right:0;
+    height:3px;
+    z-index:100;
+    background:transparent;
+    pointer-events:none;
+  }
+  .topline span{
+    display:block;
+    width:0;
+    height:100%;
+    background:linear-gradient(90deg,var(--gold),#c8a56b);
+    transition:width .35s ease;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:66px 0 40px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:760px}
+  .hero-mark{
+    position:absolute;
+    right:-70px;
+    top:12px;
+    width:340px;
+    color:var(--gold);
+    opacity:.17;
+    pointer-events:none;
+    z-index:1;
+  }
+  .hero-mark svg{display:block;width:100%;height:auto}
+  .eyebrow{
+    margin:0 0 18px;
+    color:var(--gold);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  }
+  h1{
+    margin:0;
+    max-width:720px;
+    font-size:clamp(3.1rem,8.2vw,5.9rem);
+    font-weight:500;
+    line-height:.9;
+    letter-spacing:-.035em;
+  }
+  h1 em{
+    color:var(--sage);
+    font-weight:400;
+    font-style:italic;
+  }
+  .lede{
+    max-width:590px;
+    margin:22px 0 0;
+    color:var(--muted);
+    font-size:15.5px;
+    line-height:1.7;
+  }
+  .stats{
+    display:flex;
+    margin-top:32px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    width:fit-content;
+  }
+  .stat{
+    padding:14px 28px;
+    border-right:1px solid var(--line);
+  }
+  .stat:first-child{padding-left:0}
+  .stat:last-child{border-right:0}
+  .stat strong{
+    display:block;
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:27px;
+    font-weight:600;
+    line-height:1.1;
+    letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .stat span{
+    display:block;
+    margin-top:2px;
+    color:var(--muted);
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:26px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:40px;
+    padding:0 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--paper);
+    color:var(--ink);
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.01em;
+    text-decoration:none;
+    cursor:pointer;
+    transition:border-color .2s ease,background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn:hover{
+    border-color:#cbbd9f;
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(38,37,31,.06);
+  }
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible,
+  .chip:focus-visible,
+  .icon-btn:focus-visible,
+  .clear:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+  .btn-primary{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+  .btn-primary:hover{
+    background:var(--sage);
+    border-color:var(--sage);
+  }
+  .btn-player{
+    background:var(--sage);
+    border-color:var(--sage);
+    color:#fff;
+    font-weight:600;
+  }
+  .btn-player:hover{
+    background:#495642;
+    border-color:#495642;
+    color:#fff;
+  }
+  .btn-player svg{
+    width:15px;
+    height:15px;
+    fill:currentColor;
+  }
+  .floating-player{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:90;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 18px;
+    border-radius:999px;
+    background:var(--sage);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    text-decoration:none;
+    box-shadow:0 10px 25px rgba(92,107,84,.35);
+    transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+  }
+  .floating-player:hover{
+    background:#495642;
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(92,107,84,.45);
+    color:#fff;
+  }
+  .floating-player svg{
+    width:16px;
+    height:16px;
+    fill:currentColor;
+  }
+  .hero-foot{
+    max-width:620px;
+    margin:18px 0 0;
+    color:#8b8375;
+    font-size:11.5px;
+    line-height:1.55;
+  }
+  .print-note{display:none}
+
+  /* ---------- how to ---------- */
+  .howto{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 30px;
+    padding:15px 0;
+    border-bottom:1px solid var(--line);
+    color:var(--muted);
+    font-size:11.5px;
+  }
+  .howto div{display:flex;align-items:center;gap:8px}
+  .howto b{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:19px;height:19px;
+    border:1px solid #d8c9ad;
+    border-radius:50%;
+    color:var(--gold);
+    font-size:9px;
+    font-weight:600;
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:40;
+    padding:13px 0 12px;
+    background:rgba(247,243,236,.92);
+    border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+  }
+  .toolbar-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .search-wrap{
+    position:relative;
+    flex:1;
+    min-width:220px;
+  }
+  .search-wrap > svg{
+    position:absolute;
+    left:14px;
+    top:50%;
+    width:16px;height:16px;
+    color:var(--muted);
+    transform:translateY(-50%);
+    pointer-events:none;
+  }
+  .search-wrap input{
+    width:100%;
+    height:42px;
+    padding:0 42px 0 40px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--paper);
+    color:var(--ink);
+    font:inherit;
+    font-size:12.5px;
+    outline:none;
+    transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  .search-wrap input::placeholder{color:#a49d90}
+  .search-wrap input:focus{
+    border-color:#cbbd9f;
+    box-shadow:0 0 0 3px rgba(169,133,79,.11);
+  }
+  .clear{
+    position:absolute;
+    right:8px;
+    top:50%;
+    width:26px;height:26px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:var(--sage-soft);
+    color:var(--muted);
+    font-size:16px;
+    line-height:1;
+    transform:translateY(-50%);
+    cursor:pointer;
+  }
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+    padding:3px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--paper);
+  }
+  .chip{
+    padding:7px 11px;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:transparent;
+    color:var(--muted);
+    font-size:10.5px;
+    font-weight:500;
+    cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+    white-space:nowrap;
+  }
+  .chip:hover{color:var(--ink)}
+  .chip.is-active{
+    background:var(--sage-soft);
+    border-color:#dbe2d3;
+    color:var(--sage);
+  }
+  .progress-wrap{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:9px;
+  }
+  .progress-text{
+    display:flex;
+    gap:8px;
+    color:var(--muted);
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .progress-text #progressPct{color:var(--gold)}
+  .progress-track{
+    flex:1;
+    height:3px;
+    border-radius:99px;
+    background:#e8e1d5;
+    overflow:hidden;
+  }
+  #progressBar{
+    width:0;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,var(--sage),#7b8c70);
+    transition:width .3s ease;
+  }
+
+  /* ---------- sections ---------- */
+  .sections{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+    padding:34px 0 4px;
+  }
+  .moment{
+    padding:27px 28px 9px;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--paper);
+    box-shadow:var(--shadow);
+  }
+  .moment.is-key{
+    border-color:#e6d7bd;
+    background:linear-gradient(180deg,#fffdf7 0%,var(--paper) 60%);
+  }
+  .moment-head{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+  }
+  .moment-num{
+    min-width:52px;
+    color:var(--gold);
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:44px;
+    font-weight:500;
+    line-height:.78;
+    letter-spacing:-.04em;
+  }
+  .moment-heading{min-width:0}
+  .moment-kicker{
+    margin-bottom:3px;
+    color:var(--sage);
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .moment h2{
+    margin:0;
+    font-size:clamp(1.55rem,3vw,2.05rem);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-.015em;
+  }
+  .badge-key{
+    display:inline-flex;
+    align-items:center;
+    margin-left:9px;
+    padding:3px 8px 2px;
+    border-radius:999px;
+    background:var(--gold-soft);
+    color:#7d5c31;
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:8px;
+    font-weight:600;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .moment-meta{
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:10.5px;
+  }
+  .middot{color:#c5bcae;padding:0 2px}
+  .moment-note{
+    max-width:760px;
+    margin:14px 0 2px 70px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .songs{
+    margin:10px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .song{
+    display:grid;
+    grid-template-columns:22px minmax(0,1fr) auto;
+    align-items:center;
+    gap:14px;
+    padding:12px 0;
+    border-top:1px solid var(--line);
+  }
+  .song:first-child{border-top:0}
+  .song-main{min-width:0}
+  .song-title{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 8px;
+    font-size:14px;
+    font-weight:500;
+    line-height:1.35;
+    transition:opacity .2s ease;
+  }
+  .song-artist{
+    margin-top:1px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.4;
+  }
+  .tags{display:inline-flex;flex-wrap:wrap;gap:3px}
+  .tag{
+    padding:2px 5px;
+    border-radius:3px;
+    background:var(--sage-soft);
+    color:#61705a;
+    font-size:8px;
+    font-weight:500;
+    letter-spacing:.055em;
+    line-height:1.35;
+    text-transform:uppercase;
+  }
+  .song-note{
+    max-width:640px;
+    margin:4px 0 0;
+    color:#927f61;
+    font-size:10.5px;
+    font-style:italic;
+    line-height:1.45;
+  }
+  .song-side{
+    display:flex;
+    align-items:center;
+    align-self:center;
+    gap:10px;
+  }
+  .duration{
+    min-width:34px;
+    color:var(--muted);
+    font-size:10.5px;
+    font-variant-numeric:tabular-nums;
+    text-align:right;
+  }
+  .actions{display:flex;gap:2px}
+  .icon-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;height:30px;
+    border:1px solid transparent;
+    border-radius:50%;
+    color:#958e81;
+    text-decoration:none;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .icon-btn svg{width:16px;height:16px}
+  .icon-btn:hover{
+    border-color:#dbe2d3;
+    background:var(--sage-soft);
+    color:var(--sage);
+  }
+  .song.is-done .song-title{opacity:.52}
+  .song.is-done .song-artist,
+  .song.is-done .song-note,
+  .song.is-done .duration,
+  .song.is-done .icon-btn{opacity:.55}
+  .song.is-done .song-title{transition:opacity .2s ease}
+
+  /* checkbox */
+  .check{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    align-self:start;
+    width:22px;height:18px;
+    margin-top:1px;
+    cursor:pointer;
+  }
+  .check input{
+    position:absolute;
+    width:1px;height:1px;
+    margin:-1px;
+    padding:0;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
+  }
+  .box{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:18px;height:18px;
+    border:1.5px solid #cfc5b4;
+    border-radius:5px;
+    background:var(--paper);
+    transition:background .16s ease,border-color .16s ease,transform .16s ease;
+  }
+  .box svg{
+    width:11px;height:11px;
+    color:#fff;
+    opacity:0;
+    transform:scale(.65);
+    transition:opacity .16s ease,transform .16s ease;
+  }
+  .check:hover .box{border-color:#b5a58b}
+  .check input:checked + .box{
+    background:var(--sage);
+    border-color:var(--sage);
+  }
+  .check input:checked + .box svg{opacity:1;transform:scale(1)}
+  .check input:focus-visible + .box{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  /* ---------- empty ---------- */
+  .empty{
+    margin:26px 0 4px;
+    padding:46px 20px;
+    border:1px dashed #d8cdbb;
+    border-radius:var(--radius);
+    color:var(--muted);
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:23px;
+    text-align:center;
+  }
+
+  /* ---------- notes ---------- */
+  .notes{
+    margin-top:34px;
+    padding:30px;
+    border:1px solid #e1d7c5;
+    border-radius:var(--radius);
+    background:#f2ece1;
+  }
+  .notes-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .notes h2{
+    margin:0;
+    font-size:clamp(1.65rem,3vw,2.15rem);
+    font-weight:600;
+    letter-spacing:-.015em;
+  }
+  .notes-head p{
+    max-width:330px;
+    margin:0;
+    color:#857b6a;
+    font-size:11.5px;
+    line-height:1.55;
+  }
+  .notes-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:22px 28px;
+    margin-top:24px;
+  }
+  .note-card{border-top:1px solid #d9cdb9;padding-top:12px}
+  .note-card .num{
+    color:var(--gold);
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.16em;
+  }
+  .note-card h3{
+    margin:4px 0 4px;
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.005em;
+  }
+  .note-card p{
+    margin:0;
+    color:#807765;
+    font-size:11px;
+    line-height:1.6;
+  }
+
+  /* ---------- footer ---------- */
+  .footer{
+    padding:34px 0 46px;
+    color:#958d7f;
+    font-size:10.5px;
+    line-height:1.6;
+  }
+  .footer p{margin:0 0 4px}
+  .footer .small{color:#aaa294;font-size:9.5px}
+  .dot{padding:0 4px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:24px;
+    z-index:200;
+    max-width:min(420px,calc(100% - 32px));
+    padding:11px 16px;
+    border:1px solid #3f4b39;
+    border-radius:999px;
+    background:#2f3a2b;
+    color:#fff;
+    box-shadow:0 12px 30px rgba(38,37,31,.2);
+    font-size:11.5px;
+    line-height:1.35;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transform:translate(-50%,12px);
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .toast.is-visible{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    .page{width:calc(100% - 28px)}
+    .hero{padding:48px 0 30px}
+    .hero-mark{right:-120px;top:-10px;width:300px;opacity:.12}
+    .lede{font-size:14px}
+    .stats{width:100%}
+    .stat{flex:1;padding:12px 14px}
+    .stat:first-child{padding-left:0}
+    .stat strong{font-size:23px}
+    .hero-actions{gap:7px}
+    .btn{min-height:38px;padding:0 13px;font-size:11px}
+    .howto{gap:8px 18px;font-size:10.5px}
+    .toolbar-row{flex-direction:column;align-items:stretch;gap:8px}
+    .search-wrap{min-width:0}
+    .filters{justify-content:space-between}
+    .chip{flex:1;padding:7px 6px;text-align:center}
+    .progress-wrap{gap:10px}
+    .progress-text{font-size:8px;letter-spacing:.08em}
+    .sections{gap:18px;padding-top:24px}
+    .moment{padding:22px 17px 6px;border-radius:16px}
+    .moment-head{gap:12px}
+    .moment-num{min-width:37px;font-size:35px}
+    .moment-note{margin-left:0;font-size:11.5px}
+    .song{grid-template-columns:22px minmax(0,1fr);gap:2px 11px;padding:12px 0}
+    .song-side{
+      grid-column:2;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:3px;
+    }
+    .duration{text-align:left}
+    .song-title{font-size:13.5px}
+    .notes{padding:24px 18px}
+    .notes-grid{grid-template-columns:1fr;gap:16px}
+    .notes-head p{max-width:none}
+    .footer{padding-bottom:34px}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{size:A4;margin:13mm 12mm}
+    :root{
+      --bg:#fff;
+      --paper:#fff;
+      --ink:#111;
+      --muted:#444;
+      --line:#b9b3a8;
+      --sage:#333;
+      --sage-soft:#f1f1f1;
+      --gold:#555;
+      --gold-soft:#f1f1f1;
+      --shadow:none;
+    }
+    body{background:#fff;font-size:9.5pt}
+    body::before{display:none}
+    .topline,.toolbar,.hero-actions,.hero-foot,.howto,.notes,.footer,.toast,.floating-player{display:none !important}
+    .page{width:100%;max-width:none;margin:0}
+    .hero{padding:0 0 12px;border-bottom:2px solid #111;overflow:visible}
+    .hero-mark{display:none}
+    .eyebrow{color:#333;margin-bottom:8px}
+    h1{font-size:25pt;line-height:1;max-width:none}
+    h1 em{color:#111}
+    .lede{font-size:9.5pt;max-width:none;margin-top:8px;color:#333}
+    .stats{margin-top:11px;border-color:#111}
+    .stat{padding:7px 18px}
+    .stat strong{font-size:15pt}
+    .stat span{color:#333;font-size:7.5pt}
+    .stat:last-child{display:none}
+    .print-note{display:block;margin:8px 0 0;color:#333;font-size:8pt;font-style:italic}
+    .sections{gap:0;padding:14px 0 0}
+    .moment{
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:#fff !important;
+      box-shadow:none;
+      break-inside:auto;
+    }
+    .moment + .moment{margin-top:16px}
+    .moment.is-short{break-inside:avoid}
+    .moment-head{gap:10px;break-after:avoid}
+    .moment-num{min-width:30px;font-size:22pt;color:#333}
+    .moment-kicker{color:#333;font-size:7pt;margin-bottom:2px}
+    .moment h2{font-size:15pt}
+    .badge-key{background:#eee;color:#222;font-size:6.5pt}
+    .moment-meta{font-size:7.5pt;color:#444;margin-top:2px}
+    .moment-note{margin:6px 0 2px 40px;font-size:8.5pt;color:#333}
+    .songs{margin-top:4px}
+    .song{
+      grid-template-columns:14px minmax(0,1fr) auto;
+      gap:8px;
+      padding:5px 0;
+      break-inside:avoid;
+    }
+    .song-title{font-size:9.5pt;gap:3px 6px}
+    .song-artist{font-size:8pt}
+    .song-note{font-size:8pt;color:#333;margin-top:1px}
+    .tag{display:none}
+    .duration{font-size:8pt;color:#333;min-width:28px}
+    .actions{display:none}
+    .song-side{display:block;grid-column:auto;align-self:center}
+    .check{height:14px;margin-top:1px}
+    .song.is-done .song-title,
+    .song.is-done .song-artist,
+    .song.is-done .song-note,
+    .song.is-done .duration,
+    .song.is-done .icon-btn{opacity:1}
+    .box{
+      width:12px;height:12px;
+      border:1px solid #111;
+      border-radius:2px;
+      background:#fff;
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+    .check input:checked + .box{background:#fff;border-color:#111}
+    .check input:checked + .box svg{color:#111;opacity:1}
+    .empty{display:none !important}
+    .print-page-break{break-before:page}
+  }
+</style>
+</head>
+<body>
+<div class="topline" aria-hidden="true"><span id="topProgress"></span></div>
+
+<div class="page">
+  <header class="hero">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 260 200" fill="none">
+        <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="160" cy="100" r="64" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M105 142V78l42-9v58" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="96" cy="144" r="9" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="138" cy="129" r="9" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+    </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">Música para la boda</p>
+      <h1>La banda sonora<br>de <em>nuestro día</em></h1>
+      <p class="lede">Cada momento tiene su canción. Revisa la lista, marca lo que ya está confirmado y compártela con quien lleve la música el día del evento.</p>
+
+      <div class="stats" aria-label="Resumen de la lista">
+        <div class="stat"><strong id="statSongs">—</strong><span>canciones</span></div>
+        <div class="stat"><strong id="statTime">—</strong><span>de música</span></div>
+        <div class="stat"><strong id="statDone">0%</strong><span>confirmado</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Programa del evento
+        </a>
+        <a class="btn btn-player" href="MP3/00-REPRODUCTOR.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Reproductor MP3
+        </a>
+        <button class="btn btn-primary" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg>
+          Imprimir / PDF
+        </button>
+        <button class="btn" id="btnCopy" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          Copiar lista
+        </button>
+        <button class="btn" id="btnCsv" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Descargar CSV
+        </button>
+      </div>
+
+      <p class="hero-foot">Consejo: para el día del evento, lleva los audios descargados y una copia impresa. No dependas de YouTube ni de la señal del lugar.</p>
+      <p class="print-note">Hoja de trabajo · marca las canciones confirmadas y pásala al DJ o al equipo de sonido.</p>
+    </div>
+  </header>
+
+  <div class="howto" aria-label="Cómo usar la lista">
+    <div><b>1</b> Revisa cada momento</div>
+    <div><b>2</b> Marca las confirmadas</div>
+    <div><b>3</b> Imprime, copia o comparte</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label for="search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar canción</label>
+        <input id="search" type="search" placeholder="Buscar canción, artista o estilo…" autocomplete="off">
+        <button class="clear" id="clearSearch" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar canciones">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button class="chip" type="button" data-filter="pending" aria-pressed="false">Por confirmar</button>
+        <button class="chip" type="button" data-filter="done" aria-pressed="false">Confirmadas</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-text"><span id="progressLabel">0 confirmadas</span><span id="progressPct">0%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Canciones confirmadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div id="progressBar"></div></div>
+    </div>
+  </div>
+
+  <main id="sections" class="sections"></main>
+
+  <p id="emptyState" class="empty" hidden>No encontramos canciones con ese filtro.</p>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <div class="notes-head">
+      <h2 id="notes-title">Antes del gran día</h2>
+      <p>Seis detalles que evitan sustos el día del evento. Lo demás es disfrutar.</p>
+    </div>
+    <div class="notes-grid">
+      <article class="note-card">
+        <span class="num">01</span>
+        <h3>La entrada</h3>
+        <p>Tienes dos opciones que suman 6:05. Elige una, o usa la marcha nupcial para las damas y <em>Oceans</em> para la novia. Ensaya el segundo exacto de entrada.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">02</span>
+        <h3>La ceremonia</h3>
+        <p>15 instrumentales suman 45:30. Si tu ceremonia dura 30 minutos, deja 10–12 y guarda el resto. Baja el volumen durante los votos.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">03</span>
+        <h3>El primer baile</h3>
+        <p><em>Que te quiero</em> de Rabito dura 4:03. Perfecta para el primer baile de los esposos.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">04</span>
+        <h3>Duplicados</h3>
+        <p>Quité 3 repeticiones: <em>Mi vida sin ti</em>, <em>Enamorados</em> y <em>Entre tú y yo</em>. Cada una quedó una sola vez para no repetir en la fiesta.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">05</span>
+        <h3>Versiones</h3>
+        <p><em>Te amaré por mil años</em> es una versión y <em>You Are the Reason</em> tiene dos versiones. Confirma cuál quieres antes de pasársela al DJ.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">06</span>
+        <h3>El día del evento</h3>
+        <p>No dependas de YouTube. Descarga entrada, ceremonia y baile; lleva un USB, el teléfono con los MP3 y esta lista impresa.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Lista preparada con cariño. <span class="dot">·</span> Los enlaces abren YouTube; el botón de Spotify busca la canción por título y artista.</p>
+    <p class="small">62 canciones únicas de 65 enlaces. Se quitaron 3 repeticiones. Los links con <code>start_radio=1</code> abren una radio automática: aquí se guardó el video exacto.</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<a class="floating-player" href="MP3/00-REPRODUCTOR.html" target="_blank" rel="noopener" aria-label="Abrir reproductor MP3">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  <span>Reproductor MP3</span>
+</a>
+
+<script>
+const DATA = [
+  {
+    "id": "llegada",
+    "num": "01",
+    "kicker": "Pre-ceremonia",
+    "title": "Mientras llegan los invitados",
+    "short": "Llegada",
+    "key": false,
+    "note": "Música de ambiente mientras se acomodan. Volumen bajo, que se pueda conversar. Empieza 30–40 minutos antes.",
+    "songs": [
+      {
+        "id": "irdQSKly9Vs",
+        "title": "Hasta mi final",
+        "artist": "Il Divo",
+        "duration": 218,
+        "tags": [
+          "romántica",
+          "clásica"
+        ],
+        "note": "Clásico para recibir; la letra encaja perfecto."
+      },
+      {
+        "id": "AcdNwY1R-Cc",
+        "title": "Te amaré por mil años",
+        "artist": "Mario Moya (versión)",
+        "duration": 261,
+        "tags": [
+          "romántica",
+          "cover"
+        ],
+        "note": "Es una versión/cover; confirma que sea la que quieres."
+      },
+      {
+        "id": "7dpVyIyDwEo",
+        "title": "Vine a buscarte",
+        "artist": "Fonseca",
+        "duration": 249,
+        "tags": [
+          "pop",
+          "alegre"
+        ],
+        "note": ""
+      },
+      {
+        "id": "tEsAuXQ79AA",
+        "title": "La medalla",
+        "artist": "Camilo & Evaluna Montaner",
+        "duration": 222,
+        "tags": [
+          "pop",
+          "dulce"
+        ],
+        "note": ""
+      },
+      {
+        "id": "328Z3b77k6Y",
+        "title": "Desde que te tengo",
+        "artist": "Carin León",
+        "duration": 227,
+        "tags": [
+          "regional",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "weKJWqw8-3g",
+        "title": "Llegaste tú",
+        "artist": "Luis Fonsi",
+        "duration": 233,
+        "tags": [
+          "pop",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "idC5sWB9sC0",
+        "title": "Caminar de tu mano",
+        "artist": "Río Roma & Fonseca",
+        "duration": 223,
+        "tags": [
+          "pop",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "4Wf-mZ6plv0",
+        "title": "Mi vida sin ti",
+        "artist": "Jesús Adrián Romero",
+        "duration": 306,
+        "tags": [
+          "cristiana"
+        ],
+        "note": "También estaba en la lista de fiesta; se dejó solo aquí."
+      },
+      {
+        "id": "KuY1JGYYXCw",
+        "title": "Enamorados",
+        "artist": "Tercer Cielo",
+        "duration": 263,
+        "tags": [
+          "cristiana",
+          "romántica"
+        ],
+        "note": "También estaba en la lista de fiesta; se dejó solo aquí."
+      },
+      {
+        "id": "A4OlkGoOcao",
+        "title": "Entre tú y yo",
+        "artist": "Tercer Cielo",
+        "duration": 249,
+        "tags": [
+          "cristiana",
+          "romántica"
+        ],
+        "note": "Estaba dos veces con otro link; se dejó solo aquí."
+      }
+    ]
+  },
+  {
+    "id": "entrada",
+    "num": "02",
+    "kicker": "El momento",
+    "title": "Entrada de la novia",
+    "short": "Entrada",
+    "key": true,
+    "note": "Elige una o combínalas: la marcha nupcial para las damas/velo y Oceans para la novia. Ensaya el segundo exacto de entrada.",
+    "songs": [
+      {
+        "id": "yerOSdnw0sQ",
+        "title": "Marcha nupcial + Hallelujah",
+        "artist": "Grupo Trítono Bonacelli",
+        "duration": 180,
+        "tags": [
+          "clásica",
+          "entrada"
+        ],
+        "note": "Opción clásica. Marca el segundo exacto de entrada."
+      },
+      {
+        "id": "p0wgE3WLFGs",
+        "title": "Oceans (violin cover)",
+        "artist": "Ronny Moreno",
+        "duration": 185,
+        "tags": [
+          "instrumental",
+          "espiritual"
+        ],
+        "note": "Opción instrumental/espiritual. Puede ser para damas o para la novia."
+      }
+    ]
+  },
+  {
+    "id": "ceremonia",
+    "num": "03",
+    "kicker": "Música de fondo",
+    "title": "Ceremonia, votos y brindis",
+    "short": "Ceremonia",
+    "key": false,
+    "note": "Para una ceremonia de 30 minutos, usa 10–12 y guarda el resto de relleno. Baja el volumen durante los votos y súbelo suave en el brindis.",
+    "songs": [
+      {
+        "id": "eAc6TjMW-FQ",
+        "title": "Can't Help Falling in Love",
+        "artist": "David Bay Music (violín)",
+        "duration": 139,
+        "tags": [
+          "violín",
+          "clásica"
+        ],
+        "note": "Corta; ideal para acomodar o para los votos."
+      },
+      {
+        "id": "7G1xSxhcvKM",
+        "title": "Perfect",
+        "artist": "Ronny Moreno (violín, Ed Sheeran)",
+        "duration": 262,
+        "tags": [
+          "violín",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "w-hPCFcsi-A",
+        "title": "Ordinary",
+        "artist": "The Piano Guys (piano & cello, Alex Warren)",
+        "duration": 205,
+        "tags": [
+          "piano",
+          "actual"
+        ],
+        "note": "Versión piano y cello de Alex Warren."
+      },
+      {
+        "id": "QXfEg03FX4M",
+        "title": "Un pacto con Dios",
+        "artist": "Dhael Sax (sax cover)",
+        "duration": 233,
+        "tags": [
+          "sax",
+          "espiritual"
+        ],
+        "note": "Encaja en la oración."
+      },
+      {
+        "id": "d8UzgqKY_tg",
+        "title": "All of Me",
+        "artist": "Zhanna Stelmakh (violín, John Legend)",
+        "duration": 190,
+        "tags": [
+          "violín",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "JmIUdR_fob0",
+        "title": "Beautiful in White",
+        "artist": "Dori Wirawan (sax)",
+        "duration": 254,
+        "tags": [
+          "sax",
+          "boda"
+        ],
+        "note": "Muy usada en bodas; funciona para los anillos."
+      },
+      {
+        "id": "Un7E_aqZCxA",
+        "title": "Dandelions",
+        "artist": "Zhanna Stelmakh (violín, Ruth B.)",
+        "duration": 182,
+        "tags": [
+          "violín",
+          "suave"
+        ],
+        "note": ""
+      },
+      {
+        "id": "7HDmBvgjASQ",
+        "title": "Until I Found You",
+        "artist": "ItsAMoney (violín, Stephen Sanchez)",
+        "duration": 188,
+        "tags": [
+          "violín",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "-_Yjcf8dbOo",
+        "title": "You Are the Reason",
+        "artist": "Daniel Jang (violín, Calum Scott)",
+        "duration": 209,
+        "tags": [
+          "violín",
+          "romántica"
+        ],
+        "note": "Hay otra versión corta en la lista; elige una."
+      },
+      {
+        "id": "xVLrB2QuUYs",
+        "title": "Love Me Like You Do",
+        "artist": "Alan Milan (violín, Ellie Goulding)",
+        "duration": 188,
+        "tags": [
+          "violín",
+          "pop"
+        ],
+        "note": ""
+      },
+      {
+        "id": "n1ND3bNnJcg",
+        "title": "It's You",
+        "artist": "HENRY (violín)",
+        "duration": 161,
+        "tags": [
+          "violín",
+          "suave"
+        ],
+        "note": ""
+      },
+      {
+        "id": "zqm8hK1mvjc",
+        "title": "Young and Beautiful",
+        "artist": "Ashot Dumanyan (violín, Lana Del Rey)",
+        "duration": 279,
+        "tags": [
+          "violín",
+          "elegante"
+        ],
+        "note": ""
+      },
+      {
+        "id": "DKTHNSlfOBc",
+        "title": "How Long Will I Love You",
+        "artist": "Wiebke Pahrmann (violín & guitarra)",
+        "duration": 75,
+        "tags": [
+          "instrumental",
+          "corta"
+        ],
+        "note": "Muy corta (1:15); sirve de transición."
+      },
+      {
+        "id": "tv61XqL56Ew",
+        "title": "Wildest Dreams",
+        "artist": "Wiebke Pahrmann (violín, Taylor Swift)",
+        "duration": 75,
+        "tags": [
+          "instrumental",
+          "corta"
+        ],
+        "note": "Muy corta (1:15); sirve de transición."
+      },
+      {
+        "id": "4SY4KowMttM",
+        "title": "You Are the Reason",
+        "artist": "Diego Guerino (violín)",
+        "duration": 90,
+        "tags": [
+          "violín",
+          "corta"
+        ],
+        "note": "Versión corta de la #9; elige una de las dos."
+      }
+    ]
+  },
+  {
+    "id": "baile",
+    "num": "04",
+    "kicker": "El momento",
+    "title": "Baile de los esposos",
+    "short": "Primer baile",
+    "key": true,
+    "note": "El primer baile. Si quieren una entrada más larga, marquen el segundo desde el coro o añadan una segunda canción.",
+    "songs": [
+      {
+        "id": "1u4bX3iE8oQ",
+        "title": "Que te quiero",
+        "artist": "Rabito",
+        "duration": 243,
+        "tags": [
+          "primer baile",
+          "balada"
+        ],
+        "note": "Perfecta para el primer baile."
+      }
+    ]
+  },
+  {
+    "id": "fiesta",
+    "num": "05",
+    "kicker": "Fotos, comida y fiesta",
+    "title": "El resto de la noche",
+    "short": "Fotos y fiesta",
+    "key": false,
+    "note": "Las primeras 12 funcionan para fotos y comida; de “Ella dice” en adelante sube la energía. Es una guía: el DJ puede leer la pista.",
+    "songs": [
+      {
+        "id": "Jk06ITze9kQ",
+        "title": "Como yo",
+        "artist": "Juan Luis Guerra",
+        "duration": 206,
+        "tags": [
+          "bachata",
+          "suave"
+        ],
+        "note": "Bachata suave para abrir la comida."
+      },
+      {
+        "id": "NN0UEGfiupo",
+        "title": "Si tú no bailas conmigo",
+        "artist": "Juan Luis Guerra",
+        "duration": 162,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "ht4Jzeoek5I",
+        "title": "Amores",
+        "artist": "Juan Luis Guerra",
+        "duration": 206,
+        "tags": [
+          "bachata",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "ecnSpTeIMOc",
+        "title": "Ordinary (violín)",
+        "artist": "Ronny Moreno",
+        "duration": 186,
+        "tags": [
+          "instrumental",
+          "fotos"
+        ],
+        "note": "Instrumental para fotos."
+      },
+      {
+        "id": "UnIze5Sr9A4",
+        "title": "Un mundo diferente",
+        "artist": "Rabito",
+        "duration": 214,
+        "tags": [
+          "cristiana"
+        ],
+        "note": ""
+      },
+      {
+        "id": "MSFGno4v7_Y",
+        "title": "Amor bonito",
+        "artist": "Kany García & Juan Luis Guerra",
+        "duration": 174,
+        "tags": [
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "n2H5fZaLoB8",
+        "title": "Bendita tu luz",
+        "artist": "Maná & Juan Luis Guerra",
+        "duration": 264,
+        "tags": [
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "NoWqnjmh8KU",
+        "title": "Por el resto de mi vida",
+        "artist": "Andrés Cepeda",
+        "duration": 233,
+        "tags": [
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "v0ckuv1xBm0",
+        "title": "Burbujas de amor",
+        "artist": "Juan Luis Guerra",
+        "duration": 248,
+        "tags": [
+          "bachata",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "FyvWBpug9zs",
+        "title": "Dueño de tu amor",
+        "artist": "Rabito",
+        "duration": 241,
+        "tags": [
+          "cristiana"
+        ],
+        "note": ""
+      },
+      {
+        "id": "j45_D3A5EtE",
+        "title": "El uno para el otro",
+        "artist": "Tercer Cielo",
+        "duration": 184,
+        "tags": [
+          "cristiana",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "Nkloca2M6hU",
+        "title": "Tú",
+        "artist": "Juan Luis Guerra",
+        "duration": 250,
+        "tags": [
+          "bachata",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "0YphpFz_fHE",
+        "title": "Ella dice",
+        "artist": "Juan Luis Guerra",
+        "duration": 227,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": "Aquí empieza a subir la energía de la fiesta."
+      },
+      {
+        "id": "BvYv6DNJlPM",
+        "title": "Me enamoro de ella",
+        "artist": "Juan Luis Guerra",
+        "duration": 272,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "boA7r9_aTyk",
+        "title": "Un pacto con Dios",
+        "artist": "Rabito",
+        "duration": 245,
+        "tags": [
+          "cristiana"
+        ],
+        "note": ""
+      },
+      {
+        "id": "BdI7hwM0Skg",
+        "title": "Por siempre",
+        "artist": "Harold y Elena",
+        "duration": 235,
+        "tags": [
+          "cristiana",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "s7OAoGz8PpY",
+        "title": "Por toda la vida",
+        "artist": "Fonseca",
+        "duration": 224,
+        "tags": [
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "vtTNvDUDaCc",
+        "title": "Como abeja al panal",
+        "artist": "Juan Luis Guerra",
+        "duration": 246,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "IRCYNQWIlRg",
+        "title": "Te regalo una rosa",
+        "artist": "Juan Luis Guerra",
+        "duration": 256,
+        "tags": [
+          "bachata",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "FVRTy0vl9iM",
+        "title": "El cisne",
+        "artist": "Camilo",
+        "duration": 226,
+        "tags": [
+          "pop",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "sxbKoqz9bNM",
+        "title": "Estrellitas y duendes",
+        "artist": "Juan Luis Guerra",
+        "duration": 268,
+        "tags": [
+          "bachata",
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "cIW2y76C7r0",
+        "title": "A pedir su mano",
+        "artist": "Juan Luis Guerra",
+        "duration": 293,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "e9vSD4KLM0Y",
+        "title": "La hormiguita",
+        "artist": "Juan Luis Guerra",
+        "duration": 205,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "7HfabBDl_-o",
+        "title": "Qué suerte tenerte",
+        "artist": "Fonseca",
+        "duration": 202,
+        "tags": [
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "EYtOWu2XpDs",
+        "title": "Volví a nacer",
+        "artist": "Carlos Vives",
+        "duration": 222,
+        "tags": [
+          "animada"
+        ],
+        "note": "Para levantar a todos."
+      },
+      {
+        "id": "1j67RTRKNe4",
+        "title": "Hasta el fin",
+        "artist": "Majo Solís",
+        "duration": 225,
+        "tags": [
+          "cristiana"
+        ],
+        "note": ""
+      },
+      {
+        "id": "KsdJEolXHQA",
+        "title": "Muchachita linda",
+        "artist": "Juan Luis Guerra",
+        "duration": 214,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "_4NBD3SqBwg",
+        "title": "Bachata en Fukuoka",
+        "artist": "Juan Luis Guerra",
+        "duration": 189,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "suQC8d-YkeU",
+        "title": "Ojalá que llueva café",
+        "artist": "Juan Luis Guerra",
+        "duration": 248,
+        "tags": [
+          "bachata",
+          "clásica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "xE8gFafKTWU",
+        "title": "En el cielo no hay hospital",
+        "artist": "Juan Luis Guerra",
+        "duration": 250,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "gSJd_J3W6NU",
+        "title": "Si tú me quieres",
+        "artist": "Fonseca & Juan Luis Guerra",
+        "duration": 227,
+        "tags": [
+          "romántica"
+        ],
+        "note": ""
+      },
+      {
+        "id": "RCZQaFu9pn0",
+        "title": "Que me des tu cariño",
+        "artist": "Juan Luis Guerra",
+        "duration": 217,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "e5wN1g3SbMU",
+        "title": "Así bonito",
+        "artist": "Frank Ceara & Juan Luis Guerra",
+        "duration": 203,
+        "tags": [
+          "bachata",
+          "animada"
+        ],
+        "note": ""
+      },
+      {
+        "id": "QgaNlY48cIQ",
+        "title": "Todo tiene su hora",
+        "artist": "Juan Luis Guerra",
+        "duration": 197,
+        "tags": [
+          "bachata",
+          "cierre"
+        ],
+        "note": "Para cerrar la noche."
+      }
+    ]
+  }
+];
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
+const YT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12c0 4.2-.4 6.3-1.2 7.1-.8.8-3.3 1-7.8 1s-7-.2-7.8-1C3.4 18.3 3 16.2 3 12s.4-6.3 1.2-7.1C5 4.1 7.5 3.9 12 3.9s7 .2 7.8 1C20.6 5.7 21 7.8 21 12Z"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></svg>';
+const SP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.4 9.4c3.1-1 6.7-.8 9.2.7"/><path d="M8 12.1c2.6-.8 5.4-.6 7.6.6"/><path d="M8.5 14.7c2-.6 4.2-.4 6 .5"/></svg>';
+
+const STORAGE_KEY = "boda-musica-v1";
+const sectionsEl = $("#sections");
+const searchInput = $("#search");
+const clearSearch = $("#clearSearch");
+const emptyState = $("#emptyState");
+const toast = $("#toast");
+
+const totalSongs = DATA.reduce((n, section) => n + section.songs.length, 0);
+const totalSeconds = DATA.reduce((n, section) => n + section.songs.reduce((m, song) => m + song.duration, 0), 0);
+const validIds = new Set(DATA.flatMap(section => section.songs.map(song => song.id)));
+
+const state = {
+  query: "",
+  filter: "all",
+  confirmed: new Set()
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) {
+    saved.forEach(id => {
+      if (validIds.has(id)) state.confirmed.add(id);
+    });
+  }
+} catch (e) {}
+
+function formatClock(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return minutes + ":" + String(rest).padStart(2, "0");
+}
+
+function formatLong(seconds) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  if (h > 0) return h + " h " + String(m).padStart(2, "0") + " min";
+  if (m > 0) return m + " min " + String(s).padStart(2, "0") + " s";
+  return s + " s";
+}
+
+function songCount(count) {
+  return count + (count === 1 ? " canción" : " canciones");
+}
+
+function normalize(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+function youtubeUrl(id) {
+  return "https://www.youtube.com/watch?v=" + id;
+}
+
+function spotifyUrl(title, artist) {
+  return "https://open.spotify.com/search/" + encodeURIComponent(title + " " + artist);
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.confirmed)));
+  } catch (e) {}
+}
+
+function updateProgress() {
+  const done = state.confirmed.size;
+  const pct = totalSongs ? Math.round((done / totalSongs) * 100) : 0;
+  $("#statDone").textContent = pct + "%";
+  $("#progressLabel").textContent = done + " de " + totalSongs + " confirmadas";
+  $("#progressPct").textContent = pct + "%";
+  $("#progressBar").style.width = pct + "%";
+  $("#topProgress").style.width = pct + "%";
+  const track = $("#progressTrack");
+  track.setAttribute("aria-valuenow", String(pct));
+}
+
+function render() {
+  sectionsEl.innerHTML = DATA.map(section => {
+    const sectionSeconds = section.songs.reduce((n, song) => n + song.duration, 0);
+    const rows = section.songs.map(song => {
+      const done = state.confirmed.has(song.id);
+      const haystack = normalize([
+        song.title,
+        song.artist,
+        ...(song.tags || []),
+        section.title,
+        section.kicker
+      ].join(" "));
+      const tags = (song.tags || []).length
+        ? '<span class="tags">' + song.tags.map(tag => '<span class="tag">' + escapeHtml(tag) + '</span>').join("") + '</span>'
+        : "";
+      return [
+        '<li class="song' + (done ? " is-done" : "") + '" data-id="' + escapeHtml(song.id) + '" data-search="' + escapeHtml(haystack) + '">',
+          '<label class="check" title="Marcar como confirmada">',
+            '<input type="checkbox"' + (done ? " checked" : "") + ' aria-label="Confirmar ' + escapeHtml(song.title) + ' de ' + escapeHtml(song.artist) + '">',
+            '<span class="box" aria-hidden="true">' + CHECK_SVG + '</span>',
+          '</label>',
+          '<div class="song-main">',
+            '<div class="song-title">' + escapeHtml(song.title) + tags + '</div>',
+            '<div class="song-artist">' + escapeHtml(song.artist) + '</div>',
+            (song.note ? '<p class="song-note">' + escapeHtml(song.note) + '</p>' : ""),
+          '</div>',
+          '<div class="song-side">',
+            '<span class="duration">' + formatClock(song.duration) + '</span>',
+            '<div class="actions">',
+              '<a class="icon-btn" href="' + youtubeUrl(song.id) + '" target="_blank" rel="noopener noreferrer" title="Escuchar en YouTube" aria-label="Escuchar ' + escapeHtml(song.title) + ' en YouTube">' + YT_SVG + '</a>',
+              '<a class="icon-btn" href="' + spotifyUrl(song.title, song.artist) + '" target="_blank" rel="noopener noreferrer" title="Buscar en Spotify" aria-label="Buscar ' + escapeHtml(song.title) + ' en Spotify">' + SP_SVG + '</a>',
+            '</div>',
+          '</div>',
+        '</li>'
+      ].join("");
+    }).join("");
+
+    return [
+      '<section class="moment' + (section.key ? " is-key" : "") + (section.songs.length <= 3 ? " is-short" : "") + '" data-section="' + section.id + '" aria-labelledby="title-' + section.id + '">',
+        '<div class="moment-head">',
+          '<div class="moment-num" aria-hidden="true">' + section.num + '</div>',
+          '<div class="moment-heading">',
+            '<div class="moment-kicker">' + escapeHtml(section.kicker) + '</div>',
+            '<h2 id="title-' + section.id + '">' + escapeHtml(section.title) + (section.key ? '<span class="badge-key">Momento clave</span>' : "") + '</h2>',
+            '<p class="moment-meta">' + songCount(section.songs.length) + ' <span class="middot">·</span> ' + formatLong(sectionSeconds) + '</p>',
+          '</div>',
+        '</div>',
+        (section.note ? '<p class="moment-note">' + escapeHtml(section.note) + '</p>' : ""),
+        '<ol class="songs">' + rows + '</ol>',
+      '</section>'
+    ].join("");
+  }).join("");
+
+  $("#statSongs").textContent = totalSongs;
+  $("#statTime").textContent = formatLong(totalSeconds);
+  updateProgress();
+  applyFilters();
+}
+
+function applyFilters() {
+  const query = normalize(state.query.trim());
+  let visible = 0;
+
+  $$(".moment", sectionsEl).forEach(section => {
+    let visibleInSection = 0;
+    $$(".song", section).forEach(row => {
+      const done = state.confirmed.has(row.dataset.id);
+      const matchesQuery = !query || row.dataset.search.includes(query);
+      const matchesFilter =
+        state.filter === "all" ||
+        (state.filter === "done" && done) ||
+        (state.filter === "pending" && !done);
+      const show = matchesQuery && matchesFilter;
+      row.hidden = !show;
+      if (show) visibleInSection++;
+    });
+    section.hidden = visibleInSection === 0;
+    visible += visibleInSection;
+  });
+
+  emptyState.hidden = visible !== 0;
+  if (visible === 0) {
+    if (query) {
+      emptyState.textContent = 'No encontramos “' + state.query.trim() + '”. Prueba con otra palabra.';
+    } else if (state.filter === "done") {
+      emptyState.textContent = "Todavía no has confirmado ninguna canción.";
+    } else if (state.filter === "pending") {
+      emptyState.textContent = "No hay canciones pendientes. ¡La lista está completa!";
+    } else {
+      emptyState.textContent = "No hay canciones para mostrar.";
+    }
+  }
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("is-visible"), 3400);
+}
+
+function buildText() {
+  const lines = [];
+  lines.push("MÚSICA · BODA");
+  lines.push(totalSongs + " canciones · " + formatLong(totalSeconds));
+  lines.push("");
+
+  DATA.forEach(section => {
+    const sectionSeconds = section.songs.reduce((n, song) => n + song.duration, 0);
+    lines.push(section.num + " · " + section.title.toUpperCase());
+    lines.push(songCount(section.songs.length) + " · " + formatLong(sectionSeconds));
+    if (section.note) lines.push(section.note);
+    section.songs.forEach((song, index) => {
+      const mark = state.confirmed.has(song.id) ? "✓ " : "";
+      lines.push(mark + (index + 1) + ". " + song.title + " — " + song.artist + " (" + formatClock(song.duration) + ")");
+      lines.push("   " + youtubeUrl(song.id));
+    });
+    lines.push("");
+  });
+
+  lines.push("Confirmadas: " + state.confirmed.size + " de " + totalSongs);
+  return lines.join("\n").trim();
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    area.style.top = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    area.remove();
+    return ok;
+  }
+}
+
+function csvEscape(value) {
+  const text = String(value == null ? "" : value);
+  return /[;"\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+
+function buildCsv() {
+  const rows = [["Momento", "Orden", "Canción", "Artista", "Duración", "YouTube", "Spotify", "Etiquetas", "Notas", "Confirmada"]];
+  DATA.forEach(section => {
+    section.songs.forEach((song, index) => {
+      rows.push([
+        section.title,
+        index + 1,
+        song.title,
+        song.artist,
+        formatClock(song.duration),
+        youtubeUrl(song.id),
+        spotifyUrl(song.title, song.artist),
+        (song.tags || []).join(", "),
+        song.note || "",
+        state.confirmed.has(song.id) ? "Sí" : ""
+      ]);
+    });
+  });
+  return "\uFEFF" + rows.map(row => row.map(csvEscape).join(";")).join("\r\n");
+}
+
+function downloadCsv() {
+  const blob = new Blob([buildCsv()], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "musica-boda-excel.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+  showToast("CSV descargado. Ábrelo en Excel, Sheets o pásalo al DJ.");
+}
+
+sectionsEl.addEventListener("change", event => {
+  const input = event.target.closest('input[type="checkbox"]');
+  if (!input) return;
+  const row = input.closest(".song");
+  if (!row) return;
+  const id = row.dataset.id;
+  if (input.checked) state.confirmed.add(id);
+  else state.confirmed.delete(id);
+  row.classList.toggle("is-done", input.checked);
+  save();
+  updateProgress();
+  applyFilters();
+});
+
+searchInput.addEventListener("input", () => {
+  state.query = searchInput.value;
+  clearSearch.hidden = !state.query;
+  applyFilters();
+});
+
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  state.query = "";
+  clearSearch.hidden = true;
+  searchInput.focus();
+  applyFilters();
+});
+
+$$(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    state.filter = chip.dataset.filter;
+    $$(".chip").forEach(other => {
+      const active = other === chip;
+      other.classList.toggle("is-active", active);
+      other.setAttribute("aria-pressed", String(active));
+    });
+    applyFilters();
+  });
+});
+
+$("#btnPrint").addEventListener("click", () => window.print());
+
+$("#btnCopy").addEventListener("click", async () => {
+  const ok = await copyText(buildText());
+  showToast(ok ? "Lista copiada. Ya puedes pegarla en WhatsApp." : "No se pudo copiar. Intenta desde el menú del navegador.");
+});
+
+$("#btnCsv").addEventListener("click", downloadCsv);
+
+let printState = null;
+window.addEventListener("beforeprint", () => {
+  printState = { query: state.query, filter: state.filter, search: searchInput.value };
+  state.query = "";
+  state.filter = "all";
+  searchInput.value = "";
+  clearSearch.hidden = true;
+  $$(".chip").forEach(chip => {
+    const active = chip.dataset.filter === "all";
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+  applyFilters();
+});
+window.addEventListener("afterprint", () => {
+  if (!printState) return;
+  state.query = printState.query;
+  state.filter = printState.filter;
+  searchInput.value = printState.search;
+  clearSearch.hidden = !printState.search;
+  $$(".chip").forEach(chip => {
+    const active = chip.dataset.filter === printState.filter;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+  applyFilters();
+  printState = null;
+});
+
+render();
+</script>
+</body>
+</html>
