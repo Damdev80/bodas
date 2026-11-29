@@ -96,6 +96,12 @@
   }
   .icon-btn:hover{background:rgba(255,255,255,.09); border-color:rgba(212,176,106,.45)}
   .icon-btn:disabled{opacity:.35; cursor:default}
+  .icon-btn.is-active{
+    background:rgba(212,176,106,.22);
+    border-color:var(--gold);
+    color:var(--gold);
+    box-shadow:0 0 12px rgba(212,176,106,.3);
+  }
   .play-btn{
     width:64px; height:64px; border-radius:50%; border:0; cursor:pointer;
     background:linear-gradient(180deg, #f3dfae, #c9a45c); color:#19140c;
@@ -175,14 +181,17 @@
     </div>
 
     <div class="transport">
-      <button class="icon-btn" id="prev" aria-label="Canción anterior" disabled>
+      <button class="icon-btn" id="prev" aria-label="Canción anterior" title="Canción anterior" disabled>
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M6 6h2.2v12H6zM18 6v12l-8.6-6z"/></svg>
       </button>
       <button class="play-btn" id="play" aria-label="Reproducir" disabled>
         <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
       </button>
-      <button class="icon-btn" id="next" aria-label="Canción siguiente" disabled>
+      <button class="icon-btn" id="next" aria-label="Canción siguiente" title="Canción siguiente" disabled>
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M15.8 6H18v12h-2.2zM6 18V6l8.6 6z"/></svg>
+      </button>
+      <button class="icon-btn" id="loop" aria-label="Repetir canción (Loop)" title="Repetir canción (Loop)" disabled>
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
       </button>
       <div class="volume">
         <span aria-hidden="true">🔊</span>
@@ -195,7 +204,7 @@
 
   <footer>
     <div class="foot-note">Los MP3 ya traen fade de entrada y salida, y volumen parejo. No actives crossfade en el software: aquí se encadenan solos.</div>
-    <div><kbd>Espacio</kbd> play/pausa &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> canción &nbsp;·&nbsp; <kbd>↑</kbd><kbd>↓</kbd> volumen</div>
+    <div><kbd>Espacio</kbd> play/pausa &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> canción &nbsp;·&nbsp; <kbd>L</kbd> loop &nbsp;·&nbsp; <kbd>↑</kbd><kbd>↓</kbd> volumen</div>
   </footer>
 </div>
 
@@ -639,6 +648,7 @@ const playEl = document.getElementById("play");
 const prevEl = document.getElementById("prev");
 const nextEl = document.getElementById("next");
 const volEl = document.getElementById("vol");
+const loopEl = document.getElementById("loop");
 const nextInfoEl = document.getElementById("upNext");
 
 const ICON_PLAY = '<svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
@@ -651,6 +661,7 @@ let activeId = null;
 let ended = false;
 let dragging = false;
 let lastVolume = 0.9;
+let isLoop = false;
 
 function clock(value){
   if (!isFinite(value) || value < 0) value = 0;
@@ -736,6 +747,7 @@ function setEnabled(on){
   nextEl.disabled = !on;
   playEl.disabled = !on;
   seekEl.disabled = !on;
+  loopEl.disabled = !on;
 }
 
 function playCurrent(){
@@ -743,6 +755,7 @@ function playCurrent(){
   const track = queue[index];
   ended = false;
   audio.src = encodeURI(track.file);
+  audio.loop = isLoop;
   setEnabled(true);
   updateNow();
   updatePlayIcon();
@@ -751,6 +764,16 @@ function playCurrent(){
     updatePlayIcon();
   });
 }
+
+function toggleLoop(){
+  isLoop = !isLoop;
+  audio.loop = isLoop;
+  loopEl.classList.toggle("is-active", isLoop);
+  loopEl.setAttribute("aria-pressed", isLoop ? "true" : "false");
+  loopEl.setAttribute("title", isLoop ? "Repetir canción: ACTIVADO (clic para desactivar)" : "Repetir canción (Loop)");
+}
+
+loopEl.addEventListener("click", toggleLoop);
 
 function chooseSection(section){
   if (!section.tracks.length) return;
@@ -832,6 +855,11 @@ audio.addEventListener("timeupdate", () => {
 });
 
 audio.addEventListener("ended", () => {
+  if (isLoop){
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+    return;
+  }
   if (index < queue.length - 1){
     index++;
     playCurrent();
@@ -895,6 +923,9 @@ document.addEventListener("keydown", (event) => {
   } else if (event.code === "ArrowLeft"){
     event.preventDefault();
     prevTrack();
+  } else if (event.code === "KeyL" || event.code === "KeyR"){
+    event.preventDefault();
+    if (!loopEl.disabled) toggleLoop();
   } else if (event.code === "ArrowUp"){
     event.preventDefault();
     volEl.value = String(Math.min(1, Number(volEl.value) + 0.05));
